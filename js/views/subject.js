@@ -16,7 +16,7 @@
         '<span class="badge">' + (key === "history" ? "历史时间隧道" : "知识星图") + "</span>" +
         '<button class="btn ghost small" id="map-toggle">收起</button></div>' +
         '<div class="stage" id="map-stage"></div>' +
-        '<div class="stage-hint">拖拽旋转 · 滚轮缩放 · 点发光的球看考点</div></div>' +
+        '<div class="stage-hint">单指旋转 · 双指缩放 · 点发光的球看考点</div></div>' +
       '<div class="chips" id="filters">' +
         ["all", "重点", "难点", "易错", "todo"].map(function (f) {
           var name = f === "all" ? "全部" : (f === "todo" ? "未掌握" : f);
@@ -126,6 +126,10 @@
       renderList();
       renderDetail();
       if (!fromMap && scene && scene.select) scene.select(id);
+      if (window.innerWidth <= 980) {
+        var det = U.$("#node-detail", body);
+        if (det) { try { det.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
+      }
     }
 
     function step(d) {
