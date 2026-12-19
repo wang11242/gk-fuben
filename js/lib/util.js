@@ -90,10 +90,10 @@
 
   U.subjectColor = function (key) {
     var map = {
-      history: "#f2a65a", geo: "#4ea8de", politics: "#e76f51",
-      chinese: "#9d8df1", math: "#2ec4b6", english: "#ffd166", review: "#90a4c4"
+      history: "#B4793F", geo: "#3A78A8", politics: "#B4523F",
+      chinese: "#7464A8", math: "#2B857E", english: "#A8892E", review: "#8A93A6"
     };
-    return map[key] || "#90a4c4";
+    return map[key] || "#8A93A6";
   };
 
   U.dayOfYear = function (d) {
