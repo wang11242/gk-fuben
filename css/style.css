@@ -544,10 +544,23 @@ body::before {
 .survey-thanks b { color: var(--good); }
 
 /* ============ 昵称登录弹窗 ============ */
-.login-mask { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: rgba(10, 16, 29, .55); backdrop-filter: blur(3px); padding: 16px; }
+.login-mask { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: rgba(10, 16, 29, .62); padding: 16px; }
+.login-mask[hidden] { display: none; }
 .login-modal { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 18px; box-shadow: var(--shadow); text-align: center; animation: rise .35s ease; }
 .login-ico { font-size: 38px; }
 .login-modal h2 { font-size: 19px; margin: 6px 0 6px; }
 .login-modal .field { width: 100%; text-align: center; }
 .login-modal .muted { font-size: 13px; }
 #pill-user { font-weight: 600; }
+
+/* ============ 启动遮罩（首屏秒开） ============ */
+.boot-splash { position: fixed; inset: 0; z-index: 150; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--bg); color: var(--text); transition: opacity .4s ease; }
+.boot-splash.hide { opacity: 0; pointer-events: none; }
+.boot-logo { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; font-size: 32px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--primary), #7c5cff); box-shadow: 0 10px 30px color-mix(in srgb, var(--primary) 45%, transparent); }
+.boot-name { font-size: 20px; font-weight: 700; margin-top: 6px; }
+.boot-sub { font-size: 13px; color: var(--muted); }
+.boot-dots { display: flex; gap: 6px; margin-top: 10px; }
+.boot-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); animation: bootDot 1s ease-in-out infinite; }
+.boot-dots i:nth-child(2) { animation-delay: .15s; }
+.boot-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes bootDot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }

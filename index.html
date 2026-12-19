@@ -12,9 +12,16 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
+  <div id="boot-splash" class="boot-splash">
+    <div class="boot-logo">启</div>
+    <div class="boot-name">启明学习平台</div>
+    <div class="boot-sub">六科在线学习工作台</div>
+    <div class="boot-dots"><i></i><i></i><i></i></div>
+  </div>
+
   <header class="topbar">
     <a class="brand" href="#/home">
       <span class="logo">启</span>
@@ -54,66 +61,94 @@
     </svg>
   </div>
 
-  <script src="js/vendor/three.min.js?v=8"></script>
-  <script src="js/lib/util.js?v=8"></script>
-  <script src="js/lib/store.js?v=8"></script>
-  <script src="js/lib/analytics.js?v=8"></script>
-  <script src="js/lib/scene3d.js?v=8"></script>
-  <script src="js/lib/player.js?v=8"></script>
-  <script src="js/lib/data.js?v=8"></script>
+  <!-- 昵称登录弹窗：静态写死 + 内联脚本，首屏秒出，不用等大脚本加载 -->
+  <div id="login-mask" class="login-mask" hidden>
+    <div class="login-modal">
+      <div class="login-ico">🎓</div>
+      <h2>欢迎来到启明学习平台</h2>
+      <p class="muted">填个昵称，就有自己的学习档案啦（保存在本机浏览器）。</p>
+      <input id="login-name" class="field" maxlength="20" placeholder="你的昵称，例如：高二小王">
+      <div class="row" style="margin-top:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn primary" id="login-ok">开始学习</button>
+        <button class="btn ghost" id="login-skip">先逛逛</button>
+      </div>
+      <p class="muted small" style="margin-top:10px">QQ/微信授权登录需要企业资质与备案，暂用昵称代替。</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var mask = document.getElementById("login-mask");
+      if (!mask) return;
+      var show = false;
+      try {
+        var raw = localStorage.getItem("gk_workbench_v1");
+        var d = raw ? JSON.parse(raw) : {};
+        show = !(d && d.profile && d.profile.seen);
+      } catch (e) { show = true; }
+      if (show) mask.hidden = false;
+    })();
+  </script>
 
-  <script src="js/data/common.js?v=8"></script>
-  <script src="js/data/history.js?v=8"></script>
-  <script src="js/data/geo.js?v=8"></script>
-  <script src="js/data/politics.js?v=8"></script>
-  <script src="js/data/focus_history.js?v=8"></script>
-  <script src="js/data/focus_geo.js?v=8"></script>
-  <script src="js/data/focus_politics.js?v=8"></script>
-  <script src="js/data/chinese_nodes.js?v=8"></script>
-  <script src="js/data/chinese_focus.js?v=8"></script>
-  <script src="js/data/chinese_cards.js?v=8"></script>
-  <script src="js/data/chinese_questions.js?v=8"></script>
-  <script src="js/data/chinese_essays.js?v=8"></script>
-  <script src="js/data/math_nodes.js?v=8"></script>
-  <script src="js/data/math_focus.js?v=8"></script>
-  <script src="js/data/math_cards.js?v=8"></script>
-  <script src="js/data/math_questions.js?v=8"></script>
-  <script src="js/data/math_essays.js?v=8"></script>
-  <script src="js/data/english_nodes.js?v=8"></script>
-  <script src="js/data/english_focus.js?v=8"></script>
-  <script src="js/data/english_cards.js?v=8"></script>
-  <script src="js/data/english_questions.js?v=8"></script>
-  <script src="js/data/english_essays.js?v=8"></script>
-  <script src="js/data/zhenti_history.js?v=8"></script>
-  <script src="js/data/zhenti_politics.js?v=8"></script>
-  <script src="js/data/zhenti_geo.js?v=8"></script>
-  <script src="js/data/dict_math.js?v=8"></script>
-  <script src="js/data/dict_lang.js?v=8"></script>
-  <script src="js/data/dict_human.js?v=8"></script>
+  <script defer src="js/vendor/three.min.js?v=9"></script>
+  <script defer src="js/lib/util.js?v=9"></script>
+  <script defer src="js/lib/store.js?v=9"></script>
+  <script defer src="js/lib/analytics.js?v=9"></script>
+  <script defer src="js/lib/scene3d.js?v=9"></script>
+  <script defer src="js/lib/player.js?v=9"></script>
+  <script defer src="js/lib/data.js?v=9"></script>
 
-  <script src="js/scenes/earth.js?v=8"></script>
-  <script src="js/scenes/terrain.js?v=8"></script>
-  <script src="js/scenes/timeline.js?v=8"></script>
-  <script src="js/scenes/philo.js?v=8"></script>
-  <script src="js/scenes/labs.js?v=8"></script>
-  <script src="js/scenes/math.js?v=8"></script>
-  <script src="js/scenes/math2.js?v=8"></script>
-  <script src="js/scenes/lang.js?v=8"></script>
-  <script src="js/scenes/hum.js?v=8"></script>
+  <script defer src="js/data/common.js?v=9"></script>
+  <script defer src="js/data/history.js?v=9"></script>
+  <script defer src="js/data/geo.js?v=9"></script>
+  <script defer src="js/data/politics.js?v=9"></script>
+  <script defer src="js/data/focus_history.js?v=9"></script>
+  <script defer src="js/data/focus_geo.js?v=9"></script>
+  <script defer src="js/data/focus_politics.js?v=9"></script>
+  <script defer src="js/data/chinese_nodes.js?v=9"></script>
+  <script defer src="js/data/chinese_focus.js?v=9"></script>
+  <script defer src="js/data/chinese_cards.js?v=9"></script>
+  <script defer src="js/data/chinese_questions.js?v=9"></script>
+  <script defer src="js/data/chinese_essays.js?v=9"></script>
+  <script defer src="js/data/math_nodes.js?v=9"></script>
+  <script defer src="js/data/math_focus.js?v=9"></script>
+  <script defer src="js/data/math_cards.js?v=9"></script>
+  <script defer src="js/data/math_questions.js?v=9"></script>
+  <script defer src="js/data/math_essays.js?v=9"></script>
+  <script defer src="js/data/english_nodes.js?v=9"></script>
+  <script defer src="js/data/english_focus.js?v=9"></script>
+  <script defer src="js/data/english_cards.js?v=9"></script>
+  <script defer src="js/data/english_questions.js?v=9"></script>
+  <script defer src="js/data/english_essays.js?v=9"></script>
+  <script defer src="js/data/zhenti_history.js?v=9"></script>
+  <script defer src="js/data/zhenti_politics.js?v=9"></script>
+  <script defer src="js/data/zhenti_geo.js?v=9"></script>
+  <script defer src="js/data/dict_math.js?v=9"></script>
+  <script defer src="js/data/dict_lang.js?v=9"></script>
+  <script defer src="js/data/dict_human.js?v=9"></script>
 
-  <script src="js/views/qcard.js?v=8"></script>
-  <script src="js/views/daily.js?v=8"></script>
-  <script src="js/views/home.js?v=8"></script>
-  <script src="js/views/subject.js?v=8"></script>
-  <script src="js/views/practice.js?v=8"></script>
-  <script src="js/views/mistakes.js?v=8"></script>
-  <script src="js/views/gaokao.js?v=8"></script>
-  <script src="js/views/search.js?v=8"></script>
-  <script src="js/views/zhenti.js?v=8"></script>
-  <script src="js/views/dict.js?v=8"></script>
-  <script src="js/views/feedback.js?v=8"></script>
-  <script src="js/views/admin.js?v=8"></script>
-  <script src="js/lib/term.js?v=8"></script>
-  <script src="js/app.js?v=8"></script>
+  <script defer src="js/scenes/earth.js?v=9"></script>
+  <script defer src="js/scenes/terrain.js?v=9"></script>
+  <script defer src="js/scenes/timeline.js?v=9"></script>
+  <script defer src="js/scenes/philo.js?v=9"></script>
+  <script defer src="js/scenes/labs.js?v=9"></script>
+  <script defer src="js/scenes/math.js?v=9"></script>
+  <script defer src="js/scenes/math2.js?v=9"></script>
+  <script defer src="js/scenes/lang.js?v=9"></script>
+  <script defer src="js/scenes/hum.js?v=9"></script>
+
+  <script defer src="js/views/qcard.js?v=9"></script>
+  <script defer src="js/views/daily.js?v=9"></script>
+  <script defer src="js/views/home.js?v=9"></script>
+  <script defer src="js/views/subject.js?v=9"></script>
+  <script defer src="js/views/practice.js?v=9"></script>
+  <script defer src="js/views/mistakes.js?v=9"></script>
+  <script defer src="js/views/gaokao.js?v=9"></script>
+  <script defer src="js/views/search.js?v=9"></script>
+  <script defer src="js/views/zhenti.js?v=9"></script>
+  <script defer src="js/views/dict.js?v=9"></script>
+  <script defer src="js/views/feedback.js?v=9"></script>
+  <script defer src="js/views/admin.js?v=9"></script>
+  <script defer src="js/lib/term.js?v=9"></script>
+  <script defer src="js/app.js?v=9"></script>
 </body>
 </html>

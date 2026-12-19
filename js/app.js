@@ -168,33 +168,16 @@
     el.title = nm ? "点击可以改昵称" : "点此填个昵称，开启学习档案";
   }
 
-  function showLogin() {
-    var old = U.$("#login-mask");
-    if (old && old.parentNode) old.parentNode.removeChild(old);
-    var nm = (Store.profile && Store.profile().name) || "";
-    var mask = document.createElement("div");
-    mask.id = "login-mask";
-    mask.className = "login-mask";
-    mask.innerHTML =
-      '<div class="login-modal">' +
-        '<div class="login-ico">🎓</div>' +
-        "<h2>欢迎来到启明学习平台</h2>" +
-        '<p class="muted">填个昵称，就有自己的学习档案啦（保存在本机浏览器）。</p>' +
-        '<input id="login-name" class="field" maxlength="20" placeholder="你的昵称，例如：高二小王" value="' + U.esc(nm) + '">' +
-        '<div class="row" style="margin-top:12px;justify-content:center;flex-wrap:wrap">' +
-          '<button class="btn primary" id="login-ok">开始学习</button>' +
-          '<button class="btn ghost" id="login-skip">先逛逛</button>' +
-        "</div>" +
-        '<p class="muted small" style="margin-top:10px">QQ/微信授权登录需要企业资质与备案，暂用昵称代替。</p>' +
-      "</div>";
-    document.body.appendChild(mask);
+  function bindLogin() {
+    var mask = U.$("#login-mask");
+    if (!mask || mask.getAttribute("data-bound")) return;
+    mask.setAttribute("data-bound", "1");
     var inp = U.$("#login-name", mask);
-    if (inp) { setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60); }
     U.$("#login-ok", mask).addEventListener("click", function () {
-      var n = (U.$("#login-name", mask).value || "").trim();
+      var n = (inp && inp.value || "").trim();
       if (!n) { U.toast("先填个昵称吧", "warn"); return; }
       Store.setProfile(n);
-      if (mask.parentNode) mask.parentNode.removeChild(mask);
+      mask.hidden = true;
       paintUser();
       if (window.GKTrack) { try { GKTrack("用户", "登录", n, 1); } catch (e) {} }
       U.toast("欢迎，" + n + "！", "ok");
@@ -202,12 +185,27 @@
     });
     U.$("#login-skip", mask).addEventListener("click", function () {
       Store.markLoginSeen();
-      if (mask.parentNode) mask.parentNode.removeChild(mask);
+      mask.hidden = true;
     });
     mask.addEventListener("click", function (e) {
-      if (e.target === mask) { Store.markLoginSeen(); if (mask.parentNode) mask.parentNode.removeChild(mask); }
+      if (e.target === mask) { Store.markLoginSeen(); mask.hidden = true; }
     });
-    if (inp) inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { U.$("#login-ok", mask).click(); } });
+    if (inp) {
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") U.$("#login-ok", mask).click(); });
+    }
+  }
+
+  function showLogin() {
+    var mask = U.$("#login-mask");
+    if (!mask) return;
+    bindLogin();
+    var inp = U.$("#login-name", mask);
+    if (inp) {
+      var nm = (Store.profile && Store.profile().name) || "";
+      if (!inp.value) inp.value = nm;
+      setTimeout(function () { try { inp.focus(); } catch (e) {} }, 30);
+    }
+    mask.hidden = false;
   }
 
   function buildDock() {
@@ -257,9 +255,20 @@
     setInterval(function () {
       if (!document.hidden) { try { Store.addStudySec(15); } catch (e) {} }
     }, 15000);
+    bindLogin();
     window.addEventListener("hashchange", render);
     render();
-    if (!Store.profile().seen) setTimeout(showLogin, 700);
+    // 若还没登录且弹窗没被内联脚本显示，则补显示（正常会被内联脚本秒显）
+    if (!Store.profile().seen) {
+      var lm = U.$("#login-mask");
+      if (lm && lm.hidden) showLogin();
+    }
+    // 首屏渲染完成，淡出启动遮罩
+    var splash = U.$("#boot-splash");
+    if (splash) {
+      splash.classList.add("hide");
+      setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 450);
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
