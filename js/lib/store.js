@@ -13,7 +13,7 @@
     qstat: {},        // { qid: { right: n, wrong: n, at: ts } }
     anims: {},        // { animId: true }  看过的微课
     answers: {},      // { qid: { text, score, at } }  真题主观题的打字作答
-    progress: { xp: 0, streak: 0, lastStudy: "" },   // 成长系统：经验、连续学习天数、最近学习日
+    progress: { xp: 0, streak: 0, lastStudy: "", studySec: 0 },   // 成长系统：经验、连续学习天数、最近学习日、累计学习秒数
     feedback: []      // 意见收集箱：本机提交的意见 [{id, cat, content, name, contact, at}]
   };
 
@@ -264,6 +264,14 @@
       return out;
     },
 
+    // 累计学习时长（秒）：页面可见时由 app.js 定时累加
+    addStudySec: function (n) {
+      var p = data.progress;
+      p.studySec = (p.studySec || 0) + Math.max(0, Math.round(n || 0));
+      S.touch();
+      save();
+    },
+
     stats: function () {
       var p = data.progress, xp = p.xp || 0, lvl = xpLevel(xp);
       var lo = XP_TITLES[lvl][0], hi = (lvl + 1 < XP_TITLES.length) ? XP_TITLES[lvl + 1][0] : null;
@@ -273,6 +281,7 @@
         xpIn: xpIn, xpNeed: need,
         pct: hi ? Math.min(100, Math.round(xpIn / need * 100)) : 100,
         streak: p.streak || 0,
+        studySec: p.studySec || 0,
         nextTitle: (lvl + 1 < XP_TITLES.length) ? XP_TITLES[lvl + 1][1] : null,
         nextNeed: hi ? hi - xp : 0
       };

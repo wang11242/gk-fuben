@@ -72,6 +72,7 @@
       var go = U.$("#survey-go", el);
       if (go) go.addEventListener("click", function () {
         waiting = true;
+        if (window.GKTrack) { try { GKTrack("反馈", "打开问卷", "", 1); } catch (e) {} }
         U.toast("感谢你愿意提意见！填完回来看看 💛", "ok");
       });
       document.addEventListener("visibilitychange", onVis);

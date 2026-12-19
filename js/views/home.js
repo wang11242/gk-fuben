@@ -53,6 +53,8 @@
       totalQs += (d.questions || []).length;
       if (window.Anims) totalAnims += Anims.list(k).length;
     });
+    var studyMin = Math.floor((g.studySec || 0) / 60);
+    var studyTxt = studyMin >= 60 ? Math.floor(studyMin / 60) + " 小时 " + (studyMin % 60) + " 分" : studyMin + " 分钟";
 
     var tasks = plan.tasks.map(function (t) {
       return '<div class="task' + (t.done ? " done" : "") + '" data-id="' + t.id + '">' +
@@ -129,7 +131,7 @@
           '<div class="card"><div class="card-head"><h3>我的成长</h3><span class="badge accent">Lv.' + g.level + " · " + g.title + "</span></div>" +
             '<div class="growth-bar"><i style="width:' + g.pct + '%"></i></div>' +
             '<div class="growth-meta">经验 ' + g.xp + (g.nextNeed ? ' · 距「' + g.nextTitle + '」还差 ' + g.nextNeed : "") + "</div>" +
-            '<div class="growth-meta">连续学习 ' + g.streak + " 天 · 掌握考点 " + doneNodes + " · 熟记卡片 " + mastered + "/" + cardTotal + "</div></div>" +
+            '<div class="growth-meta">学习时长 ' + studyTxt + " · 连续学习 " + g.streak + " 天 · 掌握考点 " + doneNodes + " · 熟记卡片 " + mastered + "/" + cardTotal + "</div></div>" +
           '<div class="card pomo"><div class="card-head"><h3>番茄钟</h3><span class="badge" id="pomo-phase">专注</span></div>' +
             '<div class="pomo-clock" id="pomo-clock">25:00</div>' +
             '<div class="row"><button class="btn primary small" id="pomo-go">开始</button><button class="btn small" id="pomo-reset">重置</button>' +

@@ -121,6 +121,7 @@
       }
       box.setAttribute("data-done", "1");
       var ok = r.state === "right";
+      if (window.GKTrack) { try { GKTrack("学习", ok ? "答对" : (r.state === "part" ? "部分正确" : "答错"), q.tag || "", 1); } catch (e) {} }
       U.$$(".opt", box).forEach(function (b) {
         var v = b.getAttribute("data-v");
         if (String(q.ans).indexOf(v) >= 0) b.classList.add("correct");

@@ -4,7 +4,7 @@
     .concat(D.KEYS.map(function (k) { return { href: "#/s/" + k, name: U.subjectName(k), key: k }; }))
     .concat([{ href: "#/zhenti/history", name: "真题" }, { href: "#/dict", name: "字典" }, { href: "#/mistakes", name: "错题本" }, { href: "#/gaokao", name: "高考" }, { href: "#/feedback", name: "意见箱" }]);
 
-  var cleanup = null, viewEl = null;
+  var cleanup = null, viewEl = null, firstRender = true;
 
   var App = window.App = {};
   App.msToExam = function () { return new Date(C.exam.targetDate).getTime() - Date.now(); };
@@ -30,6 +30,7 @@
       if (this.left <= 0) {
         if (this.phase === "work") {
           Store.pomoAdd(U.todayKey());
+          if (window.GKTrack) { try { GKTrack("学习", "完成番茄", "专注 " + this.work + " 分钟", 1); } catch (e) {} }
           U.toast("一个番茄完成，休息一下", "ok");
           this.phase = "rest"; this.left = this.rest * 60;
         } else {
@@ -120,6 +121,7 @@
     else if (p[0] === "zhenti") res = Views.zhenti(viewEl, p[1] || "history");
     else if (p[0] === "dict") res = Views.dict(viewEl, q);
     else if (p[0] === "feedback") res = Views.feedback(viewEl, q);
+    else if (p[0] === "admin") res = Views.admin(viewEl);
     else res = Views.home(viewEl);
     cleanup = typeof res === "function" ? res : null;
 
@@ -136,6 +138,9 @@
     paintLevel();
     if (window.Term) { try { Term.hide(); Term.highlight(viewEl); } catch (e) {} }
     window.scrollTo(0, 0);
+    // 单页应用路由切换时补记一次页面浏览（首次由统计脚本自动记录）
+    if (!firstRender && window.GKPageview) { try { GKPageview(location.hash || "#/home"); } catch (e) {} }
+    firstRender = false;
   }
 
   function paintCountdown() {
@@ -196,6 +201,10 @@
     Mascot.init();
     buildDock();
     paintLevel();
+    // 学习时长：页面可见时每 15 秒累加一次
+    setInterval(function () {
+      if (!document.hidden) { try { Store.addStudySec(15); } catch (e) {} }
+    }, 15000);
     window.addEventListener("hashchange", render);
     render();
   }
