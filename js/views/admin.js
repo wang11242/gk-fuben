@@ -15,6 +15,9 @@
 
   Views.admin = function (el) {
     var g = Store.stats(), raw = Store.raw();
+    var prof = (Store.profile && Store.profile()) || { name: "", uid: "", joinedAt: 0 };
+    var nickTxt = prof.name ? U.esc(prof.name) : "未登录";
+    var joinTxt = prof.joinedAt ? new Date(prof.joinedAt).toLocaleDateString("zh-CN") : "-";
     var doneNodes = 0, mastered = 0, cardTotal = 0;
     D.KEYS.forEach(function (k) {
       var d = D.subject(k);
@@ -30,6 +33,7 @@
       '<div class="page-head"><h2>站长后台</h2><p>集中看：这台电脑的学习数据 + 去哪儿看「有多少人来学、学了多久、谁提了意见」。</p></div>' +
 
       '<div class="card"><div class="card-head"><h3>这台电脑上的学习数据</h3><span class="badge">仅保存在本机浏览器</span></div>' +
+        '<p class="muted small">当前身份：<b>' + nickTxt + "</b>" + (prof.uid ? "（uid: " + U.esc(prof.uid) + " · 加入于 " + joinTxt + "）" : "") + "</p>" +
         '<div class="readouts">' +
           readout("学习时长", fmtDur(g.studySec)) +
           readout("等级", "Lv." + g.level + " " + g.title) +

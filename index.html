@@ -6,21 +6,23 @@
   <meta name="theme-color" content="#2f6bff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="高考副本">
-  <title>高考副本 · 甘肃高三复习工作台</title>
+  <meta name="apple-mobile-web-app-title" content="启明学习">
+  <meta name="description" content="启明学习平台 · 六科在线学习工作台：知识星图、3D 微课、刷题、错题本、成长打卡，免费开放。">
+  <title>启明学习平台 · 六科在线学习工作台</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#/home">
-      <span class="logo">考</span>
-      <div><h1>高考副本</h1><p>甘肃 · 六科 · 3D 复习工作台</p></div>
+      <span class="logo">启</span>
+      <div><h1>启明学习平台</h1><p>六科 · 3D 学习工作台</p></div>
     </a>
     <nav id="nav" class="nav"></nav>
     <div class="tools">
+      <button class="pill" id="pill-user" title="登录 / 改昵称">👤 登录</button>
       <button class="pill" id="pill-level" title="我的成长">Lv.1 青铜学徒</button>
       <button class="pill" id="btn-search">搜索</button>
       <button class="pill" id="pill-countdown">距高考</button>
@@ -32,7 +34,7 @@
   <main id="view" class="view"></main>
 
   <footer class="footer">
-    学习记录保存在本机浏览器里，换浏览器或清理缓存会丢失。政策信息以甘肃省教育考试院当年通知为准。
+    学习记录保存在本机浏览器里，换浏览器或清理缓存会丢失。政策信息以当年教育考试院通知为准。
     <a href="#/admin" style="margin-left:8px">站长后台</a>
   </footer>
 
@@ -52,66 +54,66 @@
     </svg>
   </div>
 
-  <script src="js/vendor/three.min.js?v=7"></script>
-  <script src="js/lib/util.js?v=7"></script>
-  <script src="js/lib/store.js?v=7"></script>
-  <script src="js/lib/analytics.js?v=7"></script>
-  <script src="js/lib/scene3d.js?v=7"></script>
-  <script src="js/lib/player.js?v=7"></script>
-  <script src="js/lib/data.js?v=7"></script>
+  <script src="js/vendor/three.min.js?v=8"></script>
+  <script src="js/lib/util.js?v=8"></script>
+  <script src="js/lib/store.js?v=8"></script>
+  <script src="js/lib/analytics.js?v=8"></script>
+  <script src="js/lib/scene3d.js?v=8"></script>
+  <script src="js/lib/player.js?v=8"></script>
+  <script src="js/lib/data.js?v=8"></script>
 
-  <script src="js/data/common.js?v=7"></script>
-  <script src="js/data/history.js?v=7"></script>
-  <script src="js/data/geo.js?v=7"></script>
-  <script src="js/data/politics.js?v=7"></script>
-  <script src="js/data/focus_history.js?v=7"></script>
-  <script src="js/data/focus_geo.js?v=7"></script>
-  <script src="js/data/focus_politics.js?v=7"></script>
-  <script src="js/data/chinese_nodes.js?v=7"></script>
-  <script src="js/data/chinese_focus.js?v=7"></script>
-  <script src="js/data/chinese_cards.js?v=7"></script>
-  <script src="js/data/chinese_questions.js?v=7"></script>
-  <script src="js/data/chinese_essays.js?v=7"></script>
-  <script src="js/data/math_nodes.js?v=7"></script>
-  <script src="js/data/math_focus.js?v=7"></script>
-  <script src="js/data/math_cards.js?v=7"></script>
-  <script src="js/data/math_questions.js?v=7"></script>
-  <script src="js/data/math_essays.js?v=7"></script>
-  <script src="js/data/english_nodes.js?v=7"></script>
-  <script src="js/data/english_focus.js?v=7"></script>
-  <script src="js/data/english_cards.js?v=7"></script>
-  <script src="js/data/english_questions.js?v=7"></script>
-  <script src="js/data/english_essays.js?v=7"></script>
-  <script src="js/data/zhenti_history.js?v=7"></script>
-  <script src="js/data/zhenti_politics.js?v=7"></script>
-  <script src="js/data/zhenti_geo.js?v=7"></script>
-  <script src="js/data/dict_math.js?v=7"></script>
-  <script src="js/data/dict_lang.js?v=7"></script>
-  <script src="js/data/dict_human.js?v=7"></script>
+  <script src="js/data/common.js?v=8"></script>
+  <script src="js/data/history.js?v=8"></script>
+  <script src="js/data/geo.js?v=8"></script>
+  <script src="js/data/politics.js?v=8"></script>
+  <script src="js/data/focus_history.js?v=8"></script>
+  <script src="js/data/focus_geo.js?v=8"></script>
+  <script src="js/data/focus_politics.js?v=8"></script>
+  <script src="js/data/chinese_nodes.js?v=8"></script>
+  <script src="js/data/chinese_focus.js?v=8"></script>
+  <script src="js/data/chinese_cards.js?v=8"></script>
+  <script src="js/data/chinese_questions.js?v=8"></script>
+  <script src="js/data/chinese_essays.js?v=8"></script>
+  <script src="js/data/math_nodes.js?v=8"></script>
+  <script src="js/data/math_focus.js?v=8"></script>
+  <script src="js/data/math_cards.js?v=8"></script>
+  <script src="js/data/math_questions.js?v=8"></script>
+  <script src="js/data/math_essays.js?v=8"></script>
+  <script src="js/data/english_nodes.js?v=8"></script>
+  <script src="js/data/english_focus.js?v=8"></script>
+  <script src="js/data/english_cards.js?v=8"></script>
+  <script src="js/data/english_questions.js?v=8"></script>
+  <script src="js/data/english_essays.js?v=8"></script>
+  <script src="js/data/zhenti_history.js?v=8"></script>
+  <script src="js/data/zhenti_politics.js?v=8"></script>
+  <script src="js/data/zhenti_geo.js?v=8"></script>
+  <script src="js/data/dict_math.js?v=8"></script>
+  <script src="js/data/dict_lang.js?v=8"></script>
+  <script src="js/data/dict_human.js?v=8"></script>
 
-  <script src="js/scenes/earth.js?v=7"></script>
-  <script src="js/scenes/terrain.js?v=7"></script>
-  <script src="js/scenes/timeline.js?v=7"></script>
-  <script src="js/scenes/philo.js?v=7"></script>
-  <script src="js/scenes/labs.js?v=7"></script>
-  <script src="js/scenes/math.js?v=7"></script>
-  <script src="js/scenes/math2.js?v=7"></script>
-  <script src="js/scenes/lang.js?v=7"></script>
-  <script src="js/scenes/hum.js?v=7"></script>
+  <script src="js/scenes/earth.js?v=8"></script>
+  <script src="js/scenes/terrain.js?v=8"></script>
+  <script src="js/scenes/timeline.js?v=8"></script>
+  <script src="js/scenes/philo.js?v=8"></script>
+  <script src="js/scenes/labs.js?v=8"></script>
+  <script src="js/scenes/math.js?v=8"></script>
+  <script src="js/scenes/math2.js?v=8"></script>
+  <script src="js/scenes/lang.js?v=8"></script>
+  <script src="js/scenes/hum.js?v=8"></script>
 
-  <script src="js/views/qcard.js?v=7"></script>
-  <script src="js/views/daily.js?v=7"></script>
-  <script src="js/views/home.js?v=7"></script>
-  <script src="js/views/subject.js?v=7"></script>
-  <script src="js/views/practice.js?v=7"></script>
-  <script src="js/views/mistakes.js?v=7"></script>
-  <script src="js/views/gaokao.js?v=7"></script>
-  <script src="js/views/search.js?v=7"></script>
-  <script src="js/views/zhenti.js?v=7"></script>
-  <script src="js/views/dict.js?v=7"></script>
-  <script src="js/views/feedback.js?v=7"></script>
-  <script src="js/views/admin.js?v=7"></script>
-  <script src="js/lib/term.js?v=7"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/views/qcard.js?v=8"></script>
+  <script src="js/views/daily.js?v=8"></script>
+  <script src="js/views/home.js?v=8"></script>
+  <script src="js/views/subject.js?v=8"></script>
+  <script src="js/views/practice.js?v=8"></script>
+  <script src="js/views/mistakes.js?v=8"></script>
+  <script src="js/views/gaokao.js?v=8"></script>
+  <script src="js/views/search.js?v=8"></script>
+  <script src="js/views/zhenti.js?v=8"></script>
+  <script src="js/views/dict.js?v=8"></script>
+  <script src="js/views/feedback.js?v=8"></script>
+  <script src="js/views/admin.js?v=8"></script>
+  <script src="js/lib/term.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
 </body>
 </html>

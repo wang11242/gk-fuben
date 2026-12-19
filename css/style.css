@@ -542,3 +542,12 @@ body::before {
 .survey-thanks { display: none; margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--good) 12%, transparent); }
 .survey-thanks.show { display: block; animation: rise .4s ease; }
 .survey-thanks b { color: var(--good); }
+
+/* ============ 昵称登录弹窗 ============ */
+.login-mask { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: rgba(10, 16, 29, .55); backdrop-filter: blur(3px); padding: 16px; }
+.login-modal { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 18px; box-shadow: var(--shadow); text-align: center; animation: rise .35s ease; }
+.login-ico { font-size: 38px; }
+.login-modal h2 { font-size: 19px; margin: 6px 0 6px; }
+.login-modal .field { width: 100%; text-align: center; }
+.login-modal .muted { font-size: 13px; }
+#pill-user { font-weight: 600; }

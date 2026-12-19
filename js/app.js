@@ -136,6 +136,7 @@
     });
     Store.touch();
     paintLevel();
+    paintUser();
     if (window.Term) { try { Term.hide(); Term.highlight(viewEl); } catch (e) {} }
     window.scrollTo(0, 0);
     // 单页应用路由切换时补记一次页面浏览（首次由统计脚本自动记录）
@@ -157,6 +158,56 @@
     el.textContent = "Lv." + s.level + " " + s.title;
     el.title = "经验值 " + s.xp + " · 连续学习 " + s.streak + " 天" +
       (s.nextTitle ? " · 距「" + s.nextTitle + "」还差 " + s.nextNeed : "");
+  }
+
+  function paintUser() {
+    var el = U.$("#pill-user");
+    if (!el) return;
+    var nm = (Store.profile && Store.profile().name) || "";
+    el.textContent = nm ? "👤 " + nm : "👤 登录";
+    el.title = nm ? "点击可以改昵称" : "点此填个昵称，开启学习档案";
+  }
+
+  function showLogin() {
+    var old = U.$("#login-mask");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var nm = (Store.profile && Store.profile().name) || "";
+    var mask = document.createElement("div");
+    mask.id = "login-mask";
+    mask.className = "login-mask";
+    mask.innerHTML =
+      '<div class="login-modal">' +
+        '<div class="login-ico">🎓</div>' +
+        "<h2>欢迎来到启明学习平台</h2>" +
+        '<p class="muted">填个昵称，就有自己的学习档案啦（保存在本机浏览器）。</p>' +
+        '<input id="login-name" class="field" maxlength="20" placeholder="你的昵称，例如：高二小王" value="' + U.esc(nm) + '">' +
+        '<div class="row" style="margin-top:12px;justify-content:center;flex-wrap:wrap">' +
+          '<button class="btn primary" id="login-ok">开始学习</button>' +
+          '<button class="btn ghost" id="login-skip">先逛逛</button>' +
+        "</div>" +
+        '<p class="muted small" style="margin-top:10px">QQ/微信授权登录需要企业资质与备案，暂用昵称代替。</p>' +
+      "</div>";
+    document.body.appendChild(mask);
+    var inp = U.$("#login-name", mask);
+    if (inp) { setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60); }
+    U.$("#login-ok", mask).addEventListener("click", function () {
+      var n = (U.$("#login-name", mask).value || "").trim();
+      if (!n) { U.toast("先填个昵称吧", "warn"); return; }
+      Store.setProfile(n);
+      if (mask.parentNode) mask.parentNode.removeChild(mask);
+      paintUser();
+      if (window.GKTrack) { try { GKTrack("用户", "登录", n, 1); } catch (e) {} }
+      U.toast("欢迎，" + n + "！", "ok");
+      render();
+    });
+    U.$("#login-skip", mask).addEventListener("click", function () {
+      Store.markLoginSeen();
+      if (mask.parentNode) mask.parentNode.removeChild(mask);
+    });
+    mask.addEventListener("click", function (e) {
+      if (e.target === mask) { Store.markLoginSeen(); if (mask.parentNode) mask.parentNode.removeChild(mask); }
+    });
+    if (inp) inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { U.$("#login-ok", mask).click(); } });
   }
 
   function buildDock() {
@@ -193,6 +244,7 @@
       U.toast(next === "dark" ? "夜间模式" : "白天模式", "ok");
     });
     U.$("#btn-search").addEventListener("click", function () { location.hash = "#/search"; });
+    U.$("#pill-user").addEventListener("click", function () { showLogin(); });
 
     U.setTheme(U.getTheme());
     paintCountdown();
@@ -207,6 +259,7 @@
     }, 15000);
     window.addEventListener("hashchange", render);
     render();
+    if (!Store.profile().seen) setTimeout(showLogin, 700);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

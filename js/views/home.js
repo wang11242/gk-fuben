@@ -43,6 +43,7 @@
     var days = Math.max(0, Math.floor(ms / 86400000));
     var weak = weakList();
     var g = Store.stats(), doneNodes = 0, mastered = 0, cardTotal = 0;
+    var nickname = (Store.profile && Store.profile().name) || "";
     var totalNodes = 0, totalQs = 0, totalAnims = 0;
     D.KEYS.forEach(function (k) {
       var d = D.subject(k);
@@ -76,8 +77,8 @@
       '<div class="hero platform-hero">' +
         '<div class="hero-main">' +
           '<div class="hero-kicker">🎓 免费开放学习平台 · 无需注册 · 六科全科</div>' +
-          "<h1>高考副本 · 六科学习工作台</h1>" +
-          '<p class="hero-sub">甘肃新高考复习 · 知识星图 · 3D 微课 · 刷题 · 错题本 · 成长打卡</p>' +
+          "<h1>启明学习平台</h1>" +
+          '<p class="hero-sub">六科在线学习工作台 · 知识星图 · 3D 微课 · 刷题 · 错题本 · 成长打卡</p>' +
           '<form class="search" id="home-search"><input class="field" placeholder="搜考点、题目、公式、答题模板、易错点…"><button class="btn primary" type="submit">搜索</button></form>' +
           '<div class="hero-tags">' +
             '<a class="btn primary" href="#/s/math">开始学习 →</a>' +
@@ -130,6 +131,7 @@
         '<div class="col">' +
           '<div class="card"><div class="card-head"><h3>我的成长</h3><span class="badge accent">Lv.' + g.level + " · " + g.title + "</span></div>" +
             '<div class="growth-bar"><i style="width:' + g.pct + '%"></i></div>' +
+            '<div class="growth-meta">👤 ' + (nickname ? "同学：" + U.esc(nickname) : "未登录（点右上角「👤 登录」填昵称）") + "</div>" +
             '<div class="growth-meta">经验 ' + g.xp + (g.nextNeed ? ' · 距「' + g.nextTitle + '」还差 ' + g.nextNeed : "") + "</div>" +
             '<div class="growth-meta">学习时长 ' + studyTxt + " · 连续学习 " + g.streak + " 天 · 掌握考点 " + doneNodes + " · 熟记卡片 " + mastered + "/" + cardTotal + "</div></div>" +
           '<div class="card pomo"><div class="card-head"><h3>番茄钟</h3><span class="badge" id="pomo-phase">专注</span></div>' +

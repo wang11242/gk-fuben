@@ -1,7 +1,7 @@
 {
-  "name": "高考副本 · 学习工作台",
-  "short_name": "高考副本",
-  "description": "六科知识点、3D 微课、刷题、错题本、成长系统",
+  "name": "启明学习平台 · 六科在线学习工作台",
+  "short_name": "启明学习",
+  "description": "知识星图、3D 微课、刷题、错题本、成长打卡",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

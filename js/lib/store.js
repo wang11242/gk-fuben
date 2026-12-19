@@ -14,6 +14,7 @@
     anims: {},        // { animId: true }  看过的微课
     answers: {},      // { qid: { text, score, at } }  真题主观题的打字作答
     progress: { xp: 0, streak: 0, lastStudy: "", studySec: 0 },   // 成长系统：经验、连续学习天数、最近学习日、累计学习秒数
+    profile: { name: "", uid: "", joinedAt: 0, seen: false },    // 昵称登录：昵称、匿名 uid、加入时间、是否看过欢迎弹窗
     feedback: []      // 意见收集箱：本机提交的意见 [{id, cat, content, name, contact, at}]
   };
 
@@ -271,6 +272,21 @@
       S.touch();
       save();
     },
+
+    // 昵称登录（本地）
+    profile: function () { return data.profile; },
+    setProfile: function (name) {
+      var p = data.profile;
+      p.name = String(name || "").trim().slice(0, 20);
+      p.seen = true;
+      if (p.name) {
+        if (!p.uid) p.uid = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        if (!p.joinedAt) p.joinedAt = Date.now();
+      }
+      save();
+      return p;
+    },
+    markLoginSeen: function () { data.profile.seen = true; save(); },
 
     stats: function () {
       var p = data.progress, xp = p.xp || 0, lvl = xpLevel(xp);
