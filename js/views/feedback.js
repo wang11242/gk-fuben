@@ -10,7 +10,7 @@
 (function () {
   var Views = window.Views = window.Views || {};
   var CFG = window.GK_FEEDBACK = window.GK_FEEDBACK || {
-    tencentUrl: "",        // 腾讯问卷填写链接，例如 https://wj.qq.com/s2/12345/67890/
+    tencentUrl: "https://wj.qq.com/s2/29129987/0xxw/",        // 腾讯问卷填写链接
     tencentResultUrl: ""   // 可选：问卷结果页链接（默认跳 wj.qq.com 后台）
   };
 
