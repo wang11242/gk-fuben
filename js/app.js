@@ -2,7 +2,7 @@
   var C = window.GK_COMMON;
   var NAV = [{ href: "#/home", name: "学习台" }]
     .concat(D.KEYS.map(function (k) { return { href: "#/s/" + k, name: U.subjectName(k), key: k }; }))
-    .concat([{ href: "#/zhenti/history", name: "真题" }, { href: "#/dict", name: "字典" }, { href: "#/mistakes", name: "错题本" }, { href: "#/gaokao", name: "高考" }, { href: "#/feedback", name: "意见箱" }]);
+    .concat([{ href: "#/zhenti/history", name: "真题" }, { href: "#/skills", name: "技巧" }, { href: "#/dict", name: "字典" }, { href: "#/mistakes", name: "错题本" }, { href: "#/gaokao", name: "高考" }, { href: "#/feedback", name: "意见箱" }]);
 
   var cleanup = null, viewEl = null, firstRender = true;
 
@@ -119,6 +119,7 @@
     else if (p[0] === "search") res = Views.search(viewEl, q);
     else if (p[0] === "daily") res = Views.daily(viewEl);
     else if (p[0] === "zhenti") res = Views.zhenti(viewEl, p[1] || "history");
+    else if (p[0] === "skills") res = Views.skills(viewEl);
     else if (p[0] === "dict") res = Views.dict(viewEl, q);
     else if (p[0] === "feedback") res = Views.feedback(viewEl, q);
     else if (p[0] === "admin") res = Views.admin(viewEl);

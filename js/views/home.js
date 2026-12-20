@@ -66,12 +66,7 @@
         '<button class="x" data-a="del" aria-label="删除">×</button></div>';
     }).join("");
 
-    var features = [
-      { href: "#/s/math", ico: "🗺️", t: "知识星图", d: "按章节分环的 3D 知识地图，点发光的球看考点、易错坑和高考考法。", go: "进数学看看 →" },
-      { href: "#/s/math?tab=micro", ico: "🎬", t: "3D 微课", d: "可拖拽、可调参数的动画讲解，把抽象概念看明白。", go: "看微课 →" },
-      { href: "#/s/math?tab=practice", ico: "✍️", t: "刷题与错题本", d: "限时训练、对答案、自动收错题，同考点还能举一反三。", go: "去刷题 →" },
-      { href: "#/feedback", ico: "💬", t: "意见箱", d: "用着不顺手、发现错题，都可以告诉我们，每条都会认真看。", go: "提意见 →" }
-    ];
+    var features = null; // 首页已简化，不再展示能力卡
 
     el.innerHTML =
       '<div class="hero platform-hero">' +
@@ -83,9 +78,9 @@
           '<div class="hero-tags">' +
             '<a class="btn primary" href="#/s/math">开始学习 →</a>' +
             '<a class="btn" href="#/daily">今日一练</a>' +
-            '<a class="btn" href="#/feedback">提意见 / 反馈</a>' +
+            '<a class="btn" href="#/skills">解题技巧</a>' +
+            '<a class="btn" href="#/feedback">提意见</a>' +
             '<button class="btn" id="scroll-my-desk">今日任务</button>' +
-            '<a href="#/s/history">历史时间隧道</a><a href="#/s/math?tab=micro">数学微课</a>' +
           "</div>" +
         "</div>" +
         '<div class="hero-count"><div class="count-num">' + days + '</div><div class="count-label">天后高考</div>' +
@@ -100,20 +95,8 @@
         statItem(cardTotal, "张记忆卡") +
       "</div>" +
 
-      '<div class="features">' + features.map(function (f) {
-        return '<a class="feature" href="' + f.href + '"><span class="feature-ico">' + f.ico + "</span>" +
-          "<h3>" + f.t + "</h3><p>" + f.d + '</p><span class="feature-go">' + f.go + "</span></a>";
-      }).join("") + "</div>" +
-
       '<div class="card" style="margin-bottom:16px"><div class="card-head"><h3>六科总览</h3><span class="badge">点进去就是这一科的全部内容</span></div>' +
         '<div class="grid grid-3">' + D.KEYS.map(subjCard).join("") + "</div></div>" +
-
-      '<div class="card start-guide"><div class="card-head"><h3>新同学从这里开始</h3><span class="badge">三步上手</span></div>' +
-        '<div class="start-steps">' +
-          '<div class="start-step"><span class="n">1</span><div><b>选一科，开地图</b><span>进任意一科，先看 3D 知识星图：一圈就是一个章节。</span></div></div>' +
-          '<div class="start-step"><span class="n">2</span><div><b>看微课，弄懂一个点</b><span>拖滑块、点球、看动画，把抽象概念看明白。</span></div></div>' +
-          '<div class="start-step"><span class="n">3</span><div><b>做几题，收错题</b><span>限时练习、对答案，错题自动进错题本，再练同考点。</span></div></div>' +
-        "</div></div>" +
 
       '<div class="section-head" id="my-desk"><h2>我的学习台</h2><span class="badge">学习记录保存在本机浏览器，换设备不同步</span></div>' +
       '<div class="grid grid-side" style="margin-bottom:16px">' +

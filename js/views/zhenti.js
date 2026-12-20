@@ -17,7 +17,11 @@
         '<div class="sub-pts" hidden>' + (s.points || []).map(function (p) { return '<div class="pt"><span>·</span><span>' + U.esc(p) + "</span></div>"; }).join("") + "</div>" +
         "</div>";
     });
-    h += (e.template ? '<div class="muted small" style="margin-top:6px">答题思路：' + U.esc(e.template) + "</div>" : "") + "</div>";
+    h += "</div>";
+    if (e.anim && window.Anims && Anims.defs && Anims.defs[e.anim]) {
+      h += '<div class="row" style="margin-top:8px;flex-wrap:wrap"><a class="btn small" href="#/anim/' + e.anim + '">🎬 看 3D 演示：' + U.esc(Anims.defs[e.anim].title) + "</a></div>";
+    }
+    h += (e.template ? '<div class="muted small" style="margin-top:6px">解题思路：' + U.esc(e.template) + "</div>" : "") + "</div>";
     return h;
   }
 
@@ -33,6 +37,7 @@
     el.innerHTML =
       '<div class="page-head"><h2>' + U.subjectName(subject) + '真题</h2>' +
       "<p>" + U.esc(z.paper) + " · " + U.esc(z.structure) + "</p>" +
+      '<p class="muted small">' + U.esc(z.source || "整理自公开网络版，仅供学习参考；以官方发布为准。") + "</p>" +
       '<div class="tabs" style="margin-bottom:16px">' + tabs + "</div></div>" +
       '<div class="card" style="margin-bottom:16px"><div class="card-head"><h3>命题特点</h3><span class="badge accent">天星思维·高考帮</span></div>' +
         '<p style="margin:0">' + U.esc(z.analysis || "") + "</p>" +
@@ -41,7 +46,15 @@
       (z.essays && z.essays.length ? '<div class="card"><div class="card-head"><h3>非选择题（' + z.essays.length + " 题）</h3><span class=\"badge\">在这里打字作答，自动保存</span></div><div id=\"zt-es\"></div></div>" : "");
 
     if (z.questions && z.questions.length) {
-      Q.list(U.$("#zt-qs", el), z.questions, { subject: subject });
+      Q.list(U.$("#zt-qs", el), z.questions, {
+        subject: subject,
+        extra: function (q) {
+          if (q.anim && window.Anims && Anims.defs && Anims.defs[q.anim]) {
+            return '<a class="btn small" href="#/anim/' + q.anim + '">🎬 3D 演示：' + U.esc(Anims.defs[q.anim].title) + "</a>";
+          }
+          return "";
+        }
+      });
     }
     if (z.essays && z.essays.length) {
       var es = U.$("#zt-es", el);
